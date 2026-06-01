@@ -1,9 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lucide-react'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -14,13 +13,18 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center text-white font-bold">
-                HI
-              </div>
-              <span className="font-bold text-foreground">Hope & Impact</span>
-            </div>
-            <p className="text-sm text-muted-foreground">Making a difference together, one community at a time.</p>
+            <Link href="/" className="flex items-center gap-2 mb-4">
+              <Image
+                src="/logo2.png"
+                alt="EYOB AND BIRUH FOUNDATION"
+                width={80}
+                height={80}
+                className="h-12 w-auto"
+              />
+              <span className="font-bold text-foreground text-sm sm:text-base">
+                EYOB AND BIRUH FOUNDATION
+              </span>
+            </Link>
           </div>
 
           {/* Quick Links */}
@@ -69,7 +73,7 @@ export default function Footer() {
         {/* Social Links & Copyright */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-muted-foreground mb-4 md:mb-0">
-            © {currentYear} Hope & Impact. All rights reserved.
+            © {currentYear} EYOB AND BIRUH FOUNDATION. All rights reserved.
           </p>
           <div className="flex gap-4">
             <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">

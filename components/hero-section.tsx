@@ -1,9 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Button } from '@/components/ui/button'
 import { ChevronDown } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { CountUp } from '@/components/count-up'
 
 interface Particle {
   id: number
@@ -199,9 +199,9 @@ export default function HeroSection() {
             className="grid grid-cols-3 md:grid-cols-3 gap-4 mb-12"
           >
             {[
-              { number: '50K+', label: 'Lives Impacted' },
-              { number: '100+', label: 'Programs Active' },
-              { number: '150', label: 'Communities Served' },
+              { value: 50, suffix: 'K+', label: 'Lives Impacted' },
+              { value: 100, suffix: '+', label: 'Programs Active' },
+              { value: 150, suffix: '', label: 'Communities Served' },
             ].map((stat) => (
               <motion.div
                 key={stat.label}
@@ -213,10 +213,10 @@ export default function HeroSection() {
                   className="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent"
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false }}
+                  viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
                 >
-                  {stat.number}
+                  <CountUp value={stat.value} suffix={stat.suffix} duration={2200} />
                 </motion.div>
                 <p className="text-xs md:text-sm text-muted-foreground mt-2">{stat.label}</p>
               </motion.div>
