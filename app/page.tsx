@@ -1,10 +1,10 @@
-import HeroSection from '@/components/hero-section'
-import AboutSection from '@/components/about-section'
-import ProgramsSection from '@/components/programs-section'
-import StoriesSection from '@/components/stories-section'
+import HeroSection from "@/components/hero-section";
+import AboutSection from "@/components/about-section";
+import ProgramsSection from "@/components/programs-section";
+import StoriesSection from "@/components/stories-section";
 // import DonateSection from '@/components/donate-section'
-// import ContactSection from '@/components/contact-section'
-import Footer from '@/components/footer'
+import ContactSection from "@/components/contact-section";
+import Footer from "@/components/footer";
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
@@ -13,8 +13,8 @@ export default function Home() {
       <ProgramsSection />
       <StoriesSection />
       {/* <DonateSection /> */}
-      {/* <ContactSection /> */}
+      <ContactSection />
       <Footer />
     </div>
-  )
+  );
 }
