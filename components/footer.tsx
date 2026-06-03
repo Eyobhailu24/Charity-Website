@@ -21,7 +21,7 @@ export default function Footer() {
                 height={80}
                 className="h-12 w-auto"
               />
-              <span className="font-bold text-foreground text-sm sm:text-base">
+              <span className="font-bold font-heading text-foreground text-sm sm:text-base">
                 EYOB AND BIRUH FOUNDATION
               </span>
             </Link>

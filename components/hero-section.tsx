@@ -1,32 +1,37 @@
-'use client'
+'use client';
 
-import { motion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { CountUp } from '@/components/count-up'
+import { motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CountUp } from '@/components/count-up';
 
 interface Particle {
-  id: number
-  x: number
-  y: number
-  size: number
-  duration: number
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  duration: number;
 }
 
 export default function HeroSection() {
-  const [particles, setParticles] = useState<Particle[]>([])
+  const [particles, setParticles] = useState<Particle[]>(
+    [],
+  );
 
   useEffect(() => {
     // Generate floating particles
-    const newParticles = Array.from({ length: 20 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 3 + 1,
-      duration: Math.random() * 10 + 20,
-    }))
-    setParticles(newParticles)
-  }, [])
+    const newParticles = Array.from(
+      { length: 20 },
+      (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        size: Math.random() * 3 + 1,
+        duration: Math.random() * 10 + 20,
+      }),
+    );
+    setParticles(newParticles);
+  }, []);
 
   const container = {
     hidden: { opacity: 0 },
@@ -37,32 +42,40 @@ export default function HeroSection() {
         delayChildren: 0.3,
       },
     },
-  }
+  };
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
-  }
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: 'easeOut' },
+    },
+  };
 
   const scaleItem = {
     hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: 'easeOut' } },
-  }
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: 0.8, ease: 'easeOut' },
+    },
+  };
 
   return (
-    <section 
+    <section
       id="home"
       className="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-20"
       style={{
-        backgroundImage: 'url(/images/child-hero.jpg)',
+        backgroundImage: 'url(/images/backgroundimg.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
       }}
     >
-      {/* Overlay Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/70" />
-      
+      {/* Overlay Gradient — light tint for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/30 to-black/40" />
+
       {/* Animated Floating Particles Overlay */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Floating Particles */}
@@ -98,33 +111,19 @@ export default function HeroSection() {
           viewport={{ once: false }}
           className="text-center"
         >
-          {/* Badge */}
-          <motion.div
-            variants={item}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            className="mb-6 flex justify-center"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-primary">Making Impact Together</span>
-            </div>
-          </motion.div>
-
           {/* Main Headline */}
           <motion.h1
             variants={item}
-            className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+            className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight"
           >
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false }}
               transition={{ duration: 0.8 }}
-              className="block"
+              className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent"
             >
-              Change Lives.
+              Every child deserves a future
             </motion.span>
             <motion.span
               className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent"
@@ -133,29 +132,21 @@ export default function HeroSection() {
               viewport={{ once: false }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              Transform Communities.
+              not just survival.
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="block"
+              className="text-3xl md:text-4xl block py-1 mt-3 font-heading"
             >
-              Build Hope.
+              {' '}
+              We provide food, medical care, clothing, and
+              education to street children across Addis
+              Ababa.{' '}
             </motion.span>
           </motion.h1>
-
-          {/* Subtitle */}
-          <motion.p
-            variants={item}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl mx-auto"
-          >
-            Join us in our mission to create lasting change. Together, we&apos;re building a better future for communities around the world.
-          </motion.p>
 
           {/* CTA Buttons */}
           <motion.div
@@ -199,14 +190,30 @@ export default function HeroSection() {
             className="grid grid-cols-3 md:grid-cols-3 gap-4 mb-12"
           >
             {[
-              { value: 50, suffix: 'K+', label: 'Lives Impacted' },
-              { value: 100, suffix: '+', label: 'Programs Active' },
-              { value: 150, suffix: '', label: 'Communities Served' },
+              {
+                value: 50,
+                suffix: 'K+',
+                label: 'Lives Impacted',
+              },
+              {
+                value: 100,
+                suffix: '+',
+                label: 'Programs Active',
+              },
+              {
+                value: 150,
+                suffix: '',
+                label: 'Communities Served',
+              },
             ].map((stat) => (
               <motion.div
                 key={stat.label}
                 variants={scaleItem}
-                whileHover={{ y: -5, boxShadow: '0 20px 40px rgba(16, 185, 129, 0.1)' }}
+                whileHover={{
+                  y: -5,
+                  boxShadow:
+                    '0 20px 40px rgba(16, 185, 129, 0.1)',
+                }}
                 className="bg-card border border-border rounded-lg p-4 md:p-6 backdrop-blur-sm"
               >
                 <motion.div
@@ -216,9 +223,15 @@ export default function HeroSection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
                 >
-                  <CountUp value={stat.value} suffix={stat.suffix} duration={2200} />
+                  <CountUp
+                    value={stat.value}
+                    suffix={stat.suffix}
+                    duration={2200}
+                  />
                 </motion.div>
-                <p className="text-xs md:text-sm text-muted-foreground mt-2">{stat.label}</p>
+                <p className="text-xs md:text-sm text-muted-foreground mt-2">
+                  {stat.label}
+                </p>
               </motion.div>
             ))}
           </motion.div>
@@ -231,15 +244,15 @@ export default function HeroSection() {
           >
             <motion.div
               className="p-2 rounded-full border border-primary/30 text-primary"
-              whileHover={{ borderColor: 'rgb(16, 185, 129)' }}
+              whileHover={{
+                borderColor: 'rgb(16, 185, 129)',
+              }}
             >
               <ChevronDown className="w-5 h-5" />
             </motion.div>
           </motion.div>
         </motion.div>
       </div>
-
-
     </section>
-  )
+  );
 }

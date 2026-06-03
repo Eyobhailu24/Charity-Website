@@ -81,7 +81,7 @@ export default function Navbar() {
               className="pt-2"
             />
             <span
-              className={`text-lg font-bold hidden sm:inline transition-colors ${
+              className={`text-lg font-bold font-heading hidden sm:inline transition-colors ${
                 isInHero ? 'text-white' : 'text-foreground'
               }`}
             >
