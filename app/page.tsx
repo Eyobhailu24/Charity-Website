@@ -4,7 +4,7 @@ import AboutSection from '@/components/about-section';
 import ProgramsSection from '@/components/programs-section';
 import StoriesSection from '@/components/stories-section';
 // import DonateSection from '@/components/donate-section'
-// import ContactSection from '@/components/contact-section'
+import ContactSection from '@/components/contact-section'
 import Footer from '@/components/footer';
 import { useData } from '@/hooks/use-data';
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
       <ProgramsSection />
       {/* <StoriesSection /> */}
       {/* <DonateSection /> */}
-      {/* <ContactSection /> */}
+      <ContactSection />
       <Footer />
     </div>
   );

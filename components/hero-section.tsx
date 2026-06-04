@@ -123,7 +123,7 @@ export default function HeroSection() {
               transition={{ duration: 0.8 }}
               className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent"
             >
-              Every child deserves a future
+              Every Child Deserves A Future
             </motion.span>
             <motion.span
               className="block bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent"
@@ -132,7 +132,7 @@ export default function HeroSection() {
               viewport={{ once: false }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              not just survival.
+              Not Just Survival.
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
@@ -192,7 +192,7 @@ export default function HeroSection() {
             {[
               {
                 value: 50,
-                suffix: 'K+',
+                suffix: '+',
                 label: 'Lives Impacted',
               },
               {

@@ -58,7 +58,7 @@ export default function AboutSection() {
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             About{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-              us
+              Us
             </span>
           </h2>
         </motion.div>

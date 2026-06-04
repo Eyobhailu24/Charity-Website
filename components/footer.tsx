@@ -26,14 +26,14 @@ export default function Footer() {
             >
               <Image
                 src="/logo2.png"
-                alt="EYOB AND BIRUH FOUNDATION"
+                alt="Eyob and Biruh Foundation logo"
                 width={80}
                 height={80}
                 loading="lazy"
                 className="h-12 w-auto"
               />
               <span className="font-bold font-heading text-foreground text-sm sm:text-base">
-                EYOB AND BIRUH FOUNDATION
+                Eyob and Biruh Foundation
               </span>
             </Link>
           </div>

@@ -60,7 +60,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300  ${
         isInHero
           ? 'bg-transparent'
           : 'bg-background/80 backdrop-blur-md border-border'
@@ -86,7 +86,7 @@ export default function Navbar() {
                 isInHero ? 'text-white' : 'text-foreground'
               }`}
             >
-              EYOB AND BIRUH FOUNDATION
+              Eyob and Biruh Foundation
             </span>
           </Link>
 
