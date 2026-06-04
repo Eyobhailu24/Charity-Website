@@ -1,11 +1,18 @@
-'use client'
+'use client';
 
-import Link from 'next/link'
-import Image from 'next/image'
-import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lucide-react'
+import Link from 'next/link';
+import Image from 'next/image';
+import {
+  Facebook,
+  Twitter,
+  Instagram,
+  Mail,
+  Phone,
+  MapPin,
+} from 'lucide-react';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-card border-t border-border">
@@ -13,12 +20,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
+            <Link
+              href="/"
+              className="flex items-center gap-2 mb-4"
+            >
               <Image
                 src="/logo2.png"
                 alt="EYOB AND BIRUH FOUNDATION"
                 width={80}
                 height={80}
+                loading="lazy"
                 className="h-12 w-auto"
               />
               <span className="font-bold font-heading text-foreground text-sm sm:text-base">
@@ -29,27 +40,62 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4">Quick Links</h3>
+            <h3 className="font-semibold text-foreground mb-4">
+              Quick Links
+            </h3>
             <ul className="space-y-2">
-              <li><Link href="#about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link href="#programs" className="text-sm text-muted-foreground hover:text-primary transition-colors">Our Programs</Link></li>
-              <li><Link href="#stories" className="text-sm text-muted-foreground hover:text-primary transition-colors">Impact Stories</Link></li>
-              <li><Link href="#donate" className="text-sm text-muted-foreground hover:text-primary transition-colors">Donate</Link></li>
+              <li>
+                <Link
+                  href="#about"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#programs"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Our Programs
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#stories"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Impact Stories
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#donate"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Donate
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Contact Info */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4">Contact</h3>
+            <h3 className="font-semibold text-foreground mb-4">
+              Contact
+            </h3>
             <ul className="space-y-2">
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Mail className="w-4 h-4" /> hello@hopetimpact.org
+                <Mail className="w-4 h-4" />{' '}
+                hello@hopetimpact.org
               </li>
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="w-4 h-4" /> +1 (555) 123-4567
+                <Phone className="w-4 h-4" /> +1 (555)
+                123-4567
               </li>
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                <MapPin className="w-4 h-4" /> 123 Charity St, NYC
+                <MapPin className="w-4 h-4" /> 123 Charity
+                St, NYC
               </li>
             </ul>
           </div>
@@ -73,21 +119,31 @@ export default function Footer() {
         {/* Social Links & Copyright */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-muted-foreground mb-4 md:mb-0">
-            © {currentYear} EYOB AND BIRUH FOUNDATION. All rights reserved.
+            © {currentYear} EYOB AND BIRUH FOUNDATION. All
+            rights reserved.
           </p>
           <div className="flex gap-4">
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <Link
+              href="#"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
               <Facebook className="w-5 h-5" />
             </Link>
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <Link
+              href="#"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
               <Twitter className="w-5 h-5" />
             </Link>
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <Link
+              href="#"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
               <Instagram className="w-5 h-5" />
             </Link>
           </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }

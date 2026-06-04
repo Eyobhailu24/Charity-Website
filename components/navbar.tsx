@@ -78,7 +78,8 @@ export default function Navbar() {
               alt="Logo"
               width={100}
               height={100}
-              className="pt-2"
+              loading="eager"
+              className="h-16 w-auto"
             />
             <span
               className={`text-lg font-bold font-heading hidden sm:inline transition-colors ${
